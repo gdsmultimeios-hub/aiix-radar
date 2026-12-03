@@ -1,0 +1,37 @@
+# AIIX RADAR — ambiente local completo (desenvolvimento/homologação)
+# Uso: cp backend/.env.example backend/.env && docker compose up -d --build
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: aiix
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres-dev-only}
+      AIIX_APP_PASSWORD: ${AIIX_APP_PASSWORD:-aiix-app-dev}
+      AIIX_ETL_PASSWORD: ${AIIX_ETL_PASSWORD:-aiix-etl-dev}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d/migrations:ro
+      - ./db/init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d aiix"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: backend/.env
+    environment:
+      DATABASE_URL: postgresql://aiix_app:${AIIX_APP_PASSWORD:-aiix-app-dev}@db:5432/aiix
+      ETL_DATABASE_URL: postgresql://aiix_etl:${AIIX_ETL_PASSWORD:-aiix-etl-dev}@db:5432/aiix
+      REDIS_URL: redis://redis:6379/0
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8000:8000"]
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile, args: { API_INTERNAL_URL: http://api:8000 } }
+    depends_on: [api]
+    ports: ["3000:3000"]
+volumes:
+  pgdata:
