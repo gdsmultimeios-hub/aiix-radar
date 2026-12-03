@@ -6,6 +6,7 @@
 NUNCA executar em produção.
 """
 import os
+from pathlib import Path
 import random
 import sys
 
@@ -25,6 +26,11 @@ def main(n: int = 300, url: str | None = None):
     url = url or os.getenv("ETL_DATABASE_URL") or os.getenv("DATABASE_URL")
     rnd = random.Random(42)
     with psycopg.connect(url) as c:
+        if c.execute("SELECT count(*) FROM ref.municipios").fetchone()[0] == 0:
+            # Banco recém-criado (ex.: Docker): carrega a tabela oficial de municípios antes dos dados demonstrativos.
+            from .receita import load_ibge
+            print("Carregando tabela de municípios IBGE/SIAFI…")
+            load_ibge(c, Path(__file__).resolve().parents[3] / "db" / "seed")
         c.execute("DELETE FROM ref.estabelecimento_cnaes WHERE cnpj IN (SELECT cnpj FROM ref.estabelecimentos WHERE dataset='demo')")
         c.execute("DELETE FROM ref.estabelecimentos WHERE dataset='demo'")
         c.execute("DELETE FROM ref.socios WHERE dataset='demo'")

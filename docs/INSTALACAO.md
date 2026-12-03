@@ -12,6 +12,15 @@ docker compose up -d --build               # db (aplica migrations na 1ª subida
 ```
 Acesse http://localhost:3000. A API fica em http://localhost:8000/api (documentação em /docs apenas em development).
 
+Para testar sem a base da Receita Federal, com dados FICTÍCIOS de demonstração:
+```bash
+# em backend/.env troque ALLOW_DEMO_DATA=false por ALLOW_DEMO_DATA=true e rode:
+docker compose up -d                                       # recarrega a configuração
+docker compose exec api python -m app.etl.demo_seed 300    # carrega municípios + 300 empresas DEMO
+```
+Depois crie sua conta em http://localhost:3000/cadastro e marque "Incluir dados demonstrativos" nas buscas.
+Para parar: `docker compose down` (os dados ficam guardados). Para apagar tudo: `docker compose down -v`.
+
 ## Opção B — Manual
 ```bash
 # 1) Banco
