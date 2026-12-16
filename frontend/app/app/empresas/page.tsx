@@ -28,7 +28,7 @@ function BatchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
       {res && <div className="mt-3 space-y-2 text-sm">
         <Notice tone="ok">{res.resultados.length} encontrados na base.</Notice>
         {res.invalidos.length > 0 && <Notice tone="error">Inválidos (dígito verificador): {res.invalidos.join(", ")}</Notice>}
-        {res.nao_encontrados_na_base.length > 0 && <Notice tone="warn">Não estão na base local: {res.nao_encontrados_na_base.join(", ")}. Abra a ficha individual para consultar a fonte online.</Notice>}
+        {res.nao_encontrados_na_base.length > 0 && <Notice tone="warn">Não estão na base local: {res.nao_encontrados_na_base.join(", ")}. Abra a ficha individual para consultar a fonte on-line.</Notice>}
         {res.resultados.length > 0 && <div className="max-h-60 overflow-auto"><Results rows={res.resultados} /></div>}
       </div>}
     </Modal>
@@ -63,7 +63,7 @@ function CompanyRadar() {
   return (
     <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
       <aside className="card h-fit p-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
-        <div className="mb-1 flex items-center justify-between"><h1 className="text-lg font-extrabold">Company Radar</h1>
+        <div className="mb-1 flex items-center justify-between"><h1 className="text-lg font-extrabold">Radar de Empresas</h1>
           <button className="text-xs text-electric hover:underline" onClick={() => setFilters({ situacoes: ["02"] })}>Limpar</button></div>
         <FilterPanel value={filters} onChange={setFilters} financialOpen={sp.get("painel") === "financeiro"} />
         <button className="btn-primary mt-4 w-full" onClick={() => run(filters)} disabled={loading}><Search className="h-4 w-4" />Pesquisar</button>

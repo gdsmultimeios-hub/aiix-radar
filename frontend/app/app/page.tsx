@@ -76,7 +76,7 @@ export default function Dashboard() {
         <Stat label="Executivos identificados" value="" pending="Fase 2" />
         <Stat label="Compradores identificados" value="" pending="Fase 2" />
         <Stat label="Concorrentes mapeados" value="" pending="Fase 3" />
-        <Stat label="Leads no CRM" value="" pending="Fase 4" />
+        <Stat label="Potenciais clientes no CRM" value="" pending="Fase 4" />
         <Stat label="Taxa de conversão" value="" pending="Fase 4" />
         <Stat label="Alertas recentes" value="" pending="Fase 4" />
       </div>
@@ -111,7 +111,7 @@ export default function Dashboard() {
         <div className="card p-4"><div className="mb-2 text-sm font-bold">Pesquisas recentes</div>
           {d.pesquisas_recentes.length ? <ul className="space-y-1 text-xs">{d.pesquisas_recentes.map((p: any, k: number) => <li key={k} className="flex justify-between gap-2"><span className="truncate">{p.modulo} · {Object.keys(p.filtros).join(", ") || "sem filtros"}</span><span className="shrink-0 text-slate-500">{p.total ?? "—"} result. · {dateBR(p.criado_em)}</span></li>)}</ul> : <p className="text-xs text-slate-500">Nenhuma pesquisa ainda.</p>}</div>
       </div>
-      <p className="text-xs text-slate-500">Funil de vendas, evolução da carteira comercial e decisores por departamento serão exibidos com o CRM (Fase 4) e o People Radar (Fase 2).</p>
+      <p className="text-xs text-slate-500">Funil de vendas, evolução da carteira comercial e decisores por departamento serão exibidos com o CRM (Fase 4) e o Radar de Pessoas (Fase 2).</p>
     </div>
   );
 }

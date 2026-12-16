@@ -15,7 +15,7 @@ export default function Privacidade() {
       <h2 className="font-bold">4. Finalidades e bases legais</h2><p>Execução de contrato com clientes; cumprimento de obrigação legal; legítimo interesse para prospecção B2B, com avaliação documentada (LIA), minimização e direito de oposição. [Revisar com o jurídico.]</p>
       <h2 className="font-bold">5. Fontes e transparência</h2><p>Cada informação exibida indica a fonte, a data de coleta e o nível de confiança. A existência de uma informação em fonte pública não autoriza, por si só, qualquer tratamento ou revenda.</p>
       <h2 className="font-bold">6. Direitos do titular</h2><p>Confirmação, acesso, correção, anonimização, portabilidade, eliminação, informação sobre compartilhamento e oposição. Solicitações pelo <Link className="text-electric underline" href="/app/ajuda#titular">canal do titular</Link>. Pedidos de oposição alimentam uma lista de supressão.</p>
-      <h2 className="font-bold">7. Segurança e retenção</h2><p>Isolamento lógico entre clientes, criptografia em trânsito e em repouso, MFA, auditoria de acessos e backups. Prazos de retenção: [definir por categoria].</p>
+      <h2 className="font-bold">7. Segurança e retenção</h2><p>Isolamento lógico entre clientes, criptografia em trânsito e em repouso, verificação em duas etapas, auditoria de acessos e backups. Prazos de retenção: [definir por categoria].</p>
       <h2 className="font-bold">8. Incidentes</h2><p>Incidentes de segurança são tratados conforme plano de resposta e comunicados à ANPD e aos titulares quando exigido.</p>
     </div>
   );

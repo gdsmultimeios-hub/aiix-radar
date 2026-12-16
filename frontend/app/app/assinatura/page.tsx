@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { brl, dateBR, num } from "@/lib/format";
+import { brl, dateBR, num, statusPT } from "@/lib/format";
 import { useSession } from "@/components/Session";
 import { Notice, Spinner, Stat } from "@/components/ui";
 
@@ -15,7 +15,7 @@ export default function Assinatura() {
     <div className="space-y-4">
       <h1 className="text-2xl font-extrabold">Minha Assinatura</h1>
       <div className="grid gap-3 md:grid-cols-4">
-        <Stat label="Plano" value={o.plano} hint={o.status === "trial" ? `Demonstração até ${dateBR(o.trial_ate)}` : o.status} />
+        <Stat label="Plano" value={o.plano} hint={o.status === "trial" ? `Demonstração até ${dateBR(o.trial_ate)}` : statusPT(o.status)} />
         <Stat label="Créditos disponíveis" value={num(me.creditos)} />
         <Stat label="Créditos mensais do plano" value={num(o.creditos_mensais)} />
         <Stat label="Usuários do plano" value={num(o.max_usuarios)} />

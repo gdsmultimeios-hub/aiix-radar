@@ -29,7 +29,7 @@ export function Logo({ dark = false, sub = true }: { dark?: boolean; sub?: boole
         <div className={`text-[15px] font-extrabold tracking-wide ${dark ? "text-white" : "text-navy dark:text-white"}`}>
           AIIX <span className="text-electric dark:text-cyan">RADAR</span>
         </div>
-        {sub && <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">by Grupo GDS</div>}
+        {sub && <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">do Grupo GDS</div>}
       </div>
     </div>
   );

@@ -56,7 +56,7 @@ export function Results({ rows, showDistance = false, selectable = true, actions
           <button className="btn-ghost !py-1" disabled={!sel.length} onClick={() => setModal(true)}><ListPlus className="h-4 w-4" />Adicionar à lista ({sel.length})</button></>}
         <div className="ml-auto flex gap-1" role="group" aria-label="Visualização">
           <button className={`rounded-lg p-1.5 ${view === "tabela" ? "bg-electric text-white" : ""}`} onClick={() => setView("tabela")} aria-label="Tabela"><Table2 className="h-4 w-4" /></button>
-          <button className={`rounded-lg p-1.5 ${view === "cards" ? "bg-electric text-white" : ""}`} onClick={() => setView("cards")} aria-label="Cards"><LayoutGrid className="h-4 w-4" /></button>
+          <button className={`rounded-lg p-1.5 ${view === "cards" ? "bg-electric text-white" : ""}`} onClick={() => setView("cards")} aria-label="Cartões"><LayoutGrid className="h-4 w-4" /></button>
         </div>
       </div>
       {view === "tabela" ? (

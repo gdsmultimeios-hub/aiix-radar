@@ -1,4 +1,4 @@
-# AIIX RADAR — by Grupo GDS
+# AIIX RADAR — do Grupo GDS
 
 **Sua próxima oportunidade de negócio está no radar.**
 Plataforma SaaS de inteligência comercial, prospecção B2B e inteligência de mercado.

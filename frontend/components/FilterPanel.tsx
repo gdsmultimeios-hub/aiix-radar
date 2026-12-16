@@ -1,5 +1,5 @@
 "use client";
-// Painel de filtros compartilhado (Company Radar / Geo Radar / Financial Radar).
+// Painel de filtros compartilhado (Radar de Empresas / Radar Geográfico / Radar Financeiro).
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
@@ -131,7 +131,7 @@ export function FilterPanel({ value, onChange, showGeo = true, financialOpen = f
           <div><span className="label">CEP (prefixo)</span><input className="input" inputMode="numeric" maxLength={8} value={value.cep_prefixo || ""} onChange={(e) => set("cep_prefixo", e.target.value.replace(/\D/g, ""))} /></div>
         </div>
       </Section>}
-      <Section title="Econômicos e Financial Radar" open={financialOpen}>
+      <Section title="Econômicos e Radar Financeiro" open={financialOpen}>
         <div><span className="label">Faixa de faturamento anual</span>
           <select className="input" value={faixaAtual} onChange={(e) => {
             const f = faixas.find((x) => x.slug === e.target.value);
@@ -158,7 +158,7 @@ export function FilterPanel({ value, onChange, showGeo = true, financialOpen = f
       <Section title="Canais cadastrais" open={false}>
         <Toggle3 label="Possui telefone comercial" value={value.possui_telefone} onChange={(v) => set("possui_telefone", v)} />
         <Toggle3 label="Possui e-mail corporativo" value={value.possui_email_corporativo} onChange={(v) => set("possui_email_corporativo", v)} />
-        <p className="text-xs text-slate-500">Site, LinkedIn, redes sociais, executivos e compradores: Fase 2 (Social, People e Buyer Radar).</p>
+        <p className="text-xs text-slate-500">Site, LinkedIn, redes sociais, executivos e compradores: Fase 2 (Social, People e Radar de Compradores).</p>
       </Section>
       <Section title="Ambiente" open={false}>
         <label className="flex items-center gap-2"><input type="checkbox" checked={!!value.incluir_demo} onChange={(e) => set("incluir_demo", e.target.checked || undefined)} />Incluir dados DEMONSTRATIVOS (fictícios)</label>

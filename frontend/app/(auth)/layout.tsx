@@ -11,7 +11,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <h1 className="text-4xl font-extrabold leading-tight">Sua próxima oportunidade de negócio está no radar.</h1>
           <p className="mt-4 max-w-md text-slate-300">Encontre empresas. Identifique compradores. Conheça concorrentes. Conecte-se com quem decide.</p>
         </div>
-        <div className="text-xs text-slate-400">AIIX RADAR — by Grupo GDS</div>
+        <div className="text-xs text-slate-400">AIIX RADAR — do Grupo GDS</div>
       </div>
       <div className="flex items-center justify-center p-6">
         <div className="w-full max-w-md">

@@ -55,7 +55,7 @@ function GeoRadar() {
   return (
     <div className="grid gap-4 xl:grid-cols-[360px_1fr]">
       <aside className="card h-fit p-4 xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto">
-        <h1 className="text-lg font-extrabold">Geo Radar</h1>
+        <h1 className="text-lg font-extrabold">Radar Geográfico</h1>
         <p className="mb-3 text-xs text-slate-500">Prospecção por raio a partir de um ponto de origem.</p>
         <div className="space-y-3 border-b border-slate-200 pb-4 text-sm dark:border-white/10">
           <span className="label">Ponto de origem</span>

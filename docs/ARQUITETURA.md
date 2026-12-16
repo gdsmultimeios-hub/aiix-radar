@@ -1,6 +1,6 @@
 # AIIX RADAR — Arquitetura técnica
 
-*Plataforma SaaS de inteligência comercial B2B · by Grupo GDS*
+*Plataforma SaaS de inteligência comercial B2B · do Grupo GDS*
 *Versão 0.1 (Fase 1: fundação e MVP) · dezembro de 2026*
 
 ---
@@ -28,7 +28,7 @@
 | Para quem é? | Gestores comerciais, SDRs e consultores que vendem B2B, com foco em quem vende para a indústria. |
 | Qual problema resolve? | Tempo excessivo e baixa qualidade na montagem de listas de prospecção territoriais. |
 | Como funciona? | Base pública do CNPJ carregada por ETL + busca avançada + raio geográfico (PostGIS) + listas e exportação. |
-| Quais dados são necessários do cliente? | Nenhum para começar. Opcionalmente, lista de clientes atuais (Market Expansion, Fase 3). |
+| Quais dados são necessários do cliente? | Nenhum para começar. Opcionalmente, lista de clientes atuais (Expansão de Mercado, Fase 3). |
 | Quanto custa? | Planos sugeridos de R$ 97 a R$ 1.497/mês, editáveis pelo administrador (ver docs de Go to Market/Go to Money). |
 | Prazo de implantação? | Imediato (SaaS). Carga inicial da base RF: horas, uma vez por mês. |
 | Limitações? | Faturamento e funcionários não existem na base pública: sem fonte licenciada, só faixas estimadas. Geolocalização é aproximada (centro do município) até haver geocodificador autorizado. Decisores e compradores dependem de fontes autorizadas (Fase 2). |
@@ -44,9 +44,9 @@
 
 | Versão | Escopo | Objetivo de negócio |
 |---|---|---|
-| **MVP (Fase 1, este incremento)** | Landing, cadastro/login/MFA, multi-tenant com RLS, dashboard, Company Radar (filtros cadastrais, CNAE, segmentos, localização, faixas de faturamento com confiabilidade), Geo Radar (raio, mapa, calor, polos), Ficha 360° (RF, sócios, filiais), listas e exportação CSV/Excel, interpretador de comandos por regras, painel GDS básico, ETL Receita Federal | Validar se PMEs B2B pagam por listas territoriais qualificadas |
-| **V2 (Fases 2 e 3)** | AIIX Agent com LLM, People/Buyer/Social Radar com fontes autorizadas, AIIX Score, Decision Maker, Competitor Radar, Market Expansion, Group Radar, comparador | Aumentar ticket e retenção com decisores e inteligência competitiva |
-| **V3 (Fases 4 e 5)** | CRM Kanban, campanhas com IA, alertas, analytics, assinaturas Asaas, créditos pagos, API Enterprise | Recorrência, expansão de receita e escala |
+| **MVP (Fase 1, este incremento)** | Landing, cadastro/login/MFA, multi-tenant com RLS, dashboard, Radar de Empresas (filtros cadastrais, CNAE, segmentos, localização, faixas de faturamento com confiabilidade), Radar Geográfico (raio, mapa, calor, polos), Ficha 360° (RF, sócios, filiais), listas e exportação CSV/Excel, interpretador de comandos por regras, painel GDS básico, ETL Receita Federal | Validar se PMEs B2B pagam por listas territoriais qualificadas |
+| **V2 (Fases 2 e 3)** | Agente AIIX com LLM, Radares de Pessoas, Compradores e Social com fontes autorizadas, Pontuação AIIX, Decisores, Radar de Concorrentes, Expansão de Mercado, Radar de Grupos, comparador | Aumentar ticket e retenção com decisores e inteligência competitiva |
+| **V3 (Fases 4 e 5)** | CRM Kanban, campanhas com IA, alertas, analytics, assinaturas Asaas, créditos pagos, API Corporativa | Recorrência, expansão de receita e escala |
 
 ---
 

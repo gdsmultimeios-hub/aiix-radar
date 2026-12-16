@@ -1,4 +1,4 @@
-"""Company Radar (busca avançada), Geo Radar, consulta de CNPJ e Ficha 360°."""
+"""Radar de Empresas (busca avançada), Radar Geográfico, consulta de CNPJ e Ficha 360°."""
 import time
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -67,7 +67,7 @@ def company_detail(cnpj: str, atualizar: bool = False, p: Principal = Depends(cu
                 cobrado = credits.charge(c, p.org_id, p.user_id, "consulta_cadastral_online", referencia=c14)
                 j = brasilapi.fetch_cnpj(c14)
             except brasilapi.ProviderUnavailable as e:
-                raise HTTPException(503, f"CNPJ não está na base local e a fonte online está indisponível: {e}")
+                raise HTTPException(503, "CNPJ não está na base local e a fonte on-line está indisponível no momento. Tente novamente em alguns minutos.")
             if j is None:
                 raise HTTPException(404, "CNPJ não encontrado na Receita Federal.")
             save_from_provider(c, brasilapi.to_rows(j), "brasilapi", f"{settings.brasilapi_base}/cnpj/v1/{c14}")

@@ -1,7 +1,7 @@
 """Interpretação de comandos em linguagem natural → filtros estruturados.
 
 Fase 1: interpretador DETERMINÍSTICO por regras (sem LLM), transparente sobre o que entendeu e o que não
-consegue atender. Na Fase 2, o AIIX Agent (LLM com chamadas de ferramentas) substitui/complementa este módulo.
+consegue atender. Na Fase 2, o Agente AIIX (LLM com chamadas de ferramentas) substitui/complementa este módulo.
 """
 import re
 import unicodedata
@@ -90,7 +90,7 @@ def interpret(body: InterpretIn, p: Principal = Depends(current_principal)):
                 entendi.append(f"Raio de {raio:g} km a partir do centro de {r['nome']}/{r['uf']}"
                                + (f" (\"{nome}\" interpretado como {r['nome']})" if cod else ""))
             else:
-                pendente.append(f"Não identifiquei o local de origem \"{nome}\". Escolha a origem no Geo Radar.")
+                pendente.append(f"Não identifiquei o local de origem \"{nome}\". Escolha a origem no Radar Geográfico.")
 
     if "origem" not in filtros:
         ufs = []
@@ -134,12 +134,12 @@ def interpret(body: InterpretIn, p: Principal = Depends(current_principal)):
     if re.search(r"funcionarios|colaboradores|empregados", t):
         pendente.append("Filtro por número de funcionários: requer fonte licenciada (pendente). Não foi aplicado.")
     if re.search(r"\b(ceo|diretor|gerente|decisor|executivo|compras|comprador|rh|marketing|socio)", t):
-        pendente.append("Identificação de executivos e compradores: People/Buyer Radar (Fase 2). Sócios e administradores da Receita Federal aparecem na Ficha 360°.")
+        pendente.append("Identificação de executivos e compradores: Radar de Pessoas e Compradores (Fase 2). Sócios e administradores da Receita Federal aparecem na Ficha 360°.")
     if "concorrent" in t:
-        pendente.append("Concorrentes: Competitor Radar (Fase 3).")
+        pendente.append("Concorrentes: Radar de Concorrentes (Fase 3).")
     if "semelhant" in t or "parecid" in t:
-        pendente.append("Empresas semelhantes: Market Expansion (Fase 3).")
+        pendente.append("Empresas semelhantes: Expansão de Mercado (Fase 3).")
     if not entendi:
         pendente.append("Não identifiquei filtros no texto. Tente mencionar segmento, cidade e raio, estado ou faturamento.")
     return {"modo": "regras", "filtros": filtros, "entendi": entendi, "nao_atendido": pendente,
-            "aviso": "Interpretação por regras. O AIIX Agent com IA generativa depende de provedor de LLM configurado (Fase 2)."}
+            "aviso": "Interpretação por regras. O Agente AIIX com IA generativa depende de provedor de LLM configurado (Fase 2)."}

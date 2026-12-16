@@ -62,3 +62,12 @@ def test_mfa_totp(client, account):
 def test_sem_token(client):
     assert client.get("/api/dashboard").status_code == 401
     assert client.get("/api/dashboard", headers={"Authorization": "Bearer xyz"}).status_code == 401
+
+
+def test_erros_de_validacao_em_portugues(client):
+    r = client.post("/api/auth/register", json={"nome": "X Y", "email": "nao-e-email", "senha": "SenhaForte123", "aceite_termos": True})
+    assert r.status_code == 422
+    msgs = " | ".join(e["msg"] for e in r.json()["detail"])
+    assert "E-mail: não é um e-mail válido" in msgs
+    assert "Empresa: é obrigatório" in msgs
+    assert "Field required" not in msgs and "valid email" not in msgs

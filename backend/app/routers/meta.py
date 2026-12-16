@@ -52,7 +52,7 @@ def integrations_status() -> list[dict]:
     s = settings
     return [
         {"provedor": "receita_federal", "nome": "Dados Abertos do CNPJ (Receita Federal)", "tipo": "ETL",
-         "status": "configuravel", "recursos": ["Company Radar", "Geo Radar", "Ficha 360°", "Sócios", "Matriz e filiais"],
+         "status": "configuravel", "recursos": ["Radar de Empresas", "Radar Geográfico", "Ficha 360°", "Sócios", "Matriz e filiais"],
          "nota": "Carregado pela rotina ETL (backend/app/etl/receita.py). Ver status da última carga no painel GDS."},
         {"provedor": "brasilapi", "nome": "BrasilAPI (consulta pontual de CNPJ)", "tipo": "API pública",
          "status": "ativo" if s.brasilapi_enabled else "desativado", "recursos": ["Consulta de CNPJ fora da base local"]},
@@ -61,7 +61,7 @@ def integrations_status() -> list[dict]:
          "recursos": ["Geolocalização precisa (hoje: centro do município)", "Distância rodoviária"]},
         {"provedor": "llm", "nome": "Provedor de IA (LLM)", "tipo": "API",
          "status": "ativo" if s.llm_provider and s.llm_api_key else "pendente",
-         "recursos": ["AIIX Agent", "Resumo executivo", "Campanhas (Fase 2/4)"]},
+         "recursos": ["Agente AIIX", "Resumo executivo", "Campanhas (Fase 2/4)"]},
         {"provedor": "smtp", "nome": "E-mail transacional (SMTP)", "tipo": "SMTP",
          "status": "ativo" if s.smtp_host else "pendente", "recursos": ["Recuperação de senha", "Alertas por e-mail"]},
         {"provedor": "asaas", "nome": "Asaas (pagamentos recorrentes)", "tipo": "API",
@@ -69,12 +69,12 @@ def integrations_status() -> list[dict]:
         {"provedor": "redis", "nome": "Redis (filas, cache, rate limit distribuído)", "tipo": "Infra",
          "status": "ativo" if s.redis_url else "pendente", "recursos": ["Workers, jobs agendados"]},
         {"provedor": "linkedin", "nome": "LinkedIn (acesso autorizado)", "tipo": "Parceria/API", "status": "pendente",
-         "recursos": ["People Radar", "Buyer Radar"],
+         "recursos": ["Radar de Pessoas", "Radar de Compradores"],
          "nota": "Exige contrato/API oficial. Sem scraping. Até lá: botões de pesquisa direcionada."},
         {"provedor": "google_places", "nome": "Google Places API", "tipo": "API", "status": "pendente",
-         "recursos": ["Social Radar (site, telefone, avaliações)"]},
+         "recursos": ["Radar Social (site, telefone, avaliações)"]},
         {"provedor": "dados_licenciados", "nome": "Provedor licenciado de faturamento/funcionários", "tipo": "Contrato",
-         "status": "pendente", "recursos": ["Financial Radar com valores confirmados"]},
+         "status": "pendente", "recursos": ["Radar Financeiro com valores confirmados"]},
     ]
 
 

@@ -39,10 +39,11 @@ def overview(p: Principal = Depends(gds_admin)):
 @router.get("/orgs")
 def orgs(q: str | None = None, p: Principal = Depends(gds_admin)):
     with tx(platform_admin=True) as c:
-        rows = c.execute("""SELECT o.id, o.nome, o.status, o.plan_slug, o.trial_ate, o.criado_em,
+        rows = c.execute("""SELECT o.id, o.nome, o.status, o.plan_slug, pl.nome AS plano, o.trial_ate, o.criado_em,
                                    (SELECT count(*) FROM app.memberships m WHERE m.org_id=o.id) AS usuarios,
                                    (SELECT coalesce(sum(quantidade),0) FROM app.credit_ledger l WHERE l.org_id=o.id) AS creditos
-                            FROM app.organizations o WHERE (%s::text IS NULL OR o.nome ILIKE %s)
+                            FROM app.organizations o LEFT JOIN app.plans pl ON pl.slug=o.plan_slug
+                            WHERE (%s::text IS NULL OR o.nome ILIKE %s)
                             ORDER BY o.criado_em DESC LIMIT 200""", (q, f"%{q}%" if q else None)).fetchall()
         audit(c, "admin.orgs.listar", user_id=p.user_id)
     return rows

@@ -8,7 +8,7 @@ const FAQ = [
   ["De onde vêm os dados?", "Da base pública de Dados Abertos do CNPJ da Receita Federal, carregada e atualizada periodicamente, e de consultas pontuais à BrasilAPI quando um CNPJ ainda não está na base. Cada informação mostra sua fonte."],
   ["Por que o faturamento aparece como 'estimado'?", "A Receita Federal não divulga faturamento. Sem fonte licenciada, mostramos a faixa compatível com o porte cadastral (ME, EPP, Demais), com confiança baixa. Nunca usamos capital social como faturamento."],
   ["Por que a localização é 'aproximada'?", "Sem um provedor de geocodificação autorizado, cada empresa é posicionada no centro do seu município. A busca por raio considera esse ponto."],
-  ["O que consome créditos?", "Hoje, apenas a consulta de um CNPJ na fonte online quando ele não está na base local (1 crédito, sem nova cobrança por 30 dias). Busca, Geo Radar e exportação de listas não consomem créditos."],
+  ["O que consome créditos?", "Hoje, apenas a consulta de um CNPJ na fonte on-line quando ele não está na base local (1 crédito, sem nova cobrança por 30 dias). Busca, Radar Geográfico e exportação de listas não consomem créditos."],
   ["Como vocês tratam dados pessoais?", "Priorizamos dados empresariais. CPF não é armazenado; telefone e e-mail de MEI e e-mails pessoais não são exibidos nem exportados. Titulares podem exercer seus direitos pelo formulário abaixo."],
 ];
 

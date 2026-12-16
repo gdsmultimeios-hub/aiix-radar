@@ -33,7 +33,7 @@
 ### AIIX Product Score: **74/100**
 Problema relevante 11/12,5 · Mercado 10/12,5 · Disposição de pagamento 7/12,5 · ROI 9/12,5 · Facilidade de implantação 10/12,5 · Recorrência 11/12,5 · Escalabilidade 10/12,5 · Diferenciação 6/12,5.
 
-**Classificação de produtização:** Produto AIIX, com caminho claro para Plataforma AIIX (base compartilhada + API Enterprise).
+**Classificação de produtização:** Produto AIIX, com caminho claro para Plataforma AIIX (base compartilhada + API Corporativa).
 
 ### Recomendação: **VALIDAR PRIMEIRO**
 O MVP (Fase 1) já está construído e funcional. Antes de investir nas Fases 2 a 5, colocar em 10 pilotos e responder: *"o cliente realmente pagaria por isso?"*. Se a resposta for sim para ao menos 3 dos 10, avançar para a Fase 2 priorizando decisores e compradores (onde está a disposição a pagar).
@@ -49,7 +49,7 @@ O MVP (Fase 1) já está construído e funcional. Antes de investir nas Fases 2 
 |---|---|---|
 | Dono / diretor comercial de PME industrial | "Meus vendedores não sabem quem abordar fora da carteira atual." | Mapa do mercado na região + listas prontas |
 | Gestor de vendas / SDR | "Perco a manhã montando planilha." | Lista em minutos, exportável |
-| Representante comercial autônomo | "Preciso cobrir meu território com eficiência." | Geo Radar por raio + listas por rota |
+| Representante comercial autônomo | "Preciso cobrir meu território com eficiência." | Radar Geográfico por raio + listas por rota |
 | Consultor / agência de marketing industrial | "Preciso de inteligência de mercado para propostas." | Contagens por segmento/região, fichas e relatórios |
 
 ### 2.2 Segmento e território de entrada
@@ -74,7 +74,7 @@ Venda baseada no **resultado**: "quantas reuniões a mais sua equipe faz quando 
 ### 2.6 Pitch de 2 minutos
 1. **Contexto (20 s):** "Quem vende para indústria sabe: o difícil não é vender, é saber quem abordar."
 2. **Dor (20 s):** "Hoje isso é feito em buscador, planilha e indicação. Demora, deixa empresas de fora e ninguém sabe de onde veio o dado."
-3. **Demonstração (50 s):** abrir o Geo Radar ao vivo com a cidade do cliente, raio de 100 km, segmento dele; mostrar mapa, polos, ficha 360° e exportação.
+3. **Demonstração (50 s):** abrir o Radar Geográfico ao vivo com a cidade do cliente, raio de 100 km, segmento dele; mostrar mapa, polos, ficha 360° e exportação.
 4. **Diferenciais (20 s):** recorte industrial, raio real, fonte e confiança em cada campo, LGPD.
 5. **Fechamento (10 s):** "Começa grátis. Se em 14 dias sua equipe não montar listas mais rápido, você não paga nada."
 
@@ -86,7 +86,7 @@ Venda baseada no **resultado**: "quantas reuniões a mais sua equipe faz quando 
 | "Não tem o telefone do decisor." | "Na Fase 1 trazemos os canais cadastrais e os sócios; decisores e compradores por fontes autorizadas estão no roadmap. Pilotos têm preço de fundador e influenciam a prioridade." |
 | "O faturamento é estimado." | "E dizemos isso em cada empresa. Preferimos mostrar uma faixa honesta a inventar um número." |
 | "Tenho receio com LGPD." | "Priorizamos dados empresariais, não guardamos CPF nem contatos pessoais, e temos canal do titular e auditoria." |
-| "Está caro." | "Quanto custa uma hora do seu vendedor? Se a plataforma economizar 2 horas por mês, o Starter já se paga." |
+| "Está caro." | "Quanto custa uma hora do seu vendedor? Se a plataforma economizar 2 horas por mês, o Essencial já se paga." |
 
 ### 2.8 Canais de aquisição (em ordem de prioridade)
 1. **Rede e carteira do Grupo GDS (founder-led sales):** clientes atuais e ex-clientes da consultoria comercial. Menor CAC e maior confiança.
@@ -94,14 +94,14 @@ Venda baseada no **resultado**: "quantas reuniões a mais sua equipe faz quando 
 3. **Outbound usando o próprio AIIX RADAR (dogfooding):** listas de fornecedores industriais em SP, abordagem por LinkedIn e e-mail corporativo, com demonstração na cidade do prospect.
 4. **Parcerias:** associações e entidades industriais regionais, redes de representantes comerciais, agências de marketing industrial (programa de indicação com comissão recorrente).
 5. **Conteúdo e SEO programático:** páginas "Mapa de indústrias [segmento] em [cidade]" com contagens agregadas da base aberta (sem expor dados individuais), artigos sobre prospecção industrial.
-6. **Feiras e eventos industriais:** demonstrações ao vivo do Geo Radar.
+6. **Feiras e eventos industriais:** demonstrações ao vivo do Radar Geográfico.
 
 ### 2.9 Plano de lançamento
 | Etapa | Prazo | Meta | Critério para avançar |
 |---|---|---|---|
 | **Validação com pilotos** | Semanas 0 a 6 | 10 empresas do ICP usando grátis, com entrevista semanal | ≥ 6 usam toda semana e ≥ 3 aceitam pagar |
 | **Beta pago (preço fundador)** | Semanas 6 a 12 | 20 a 30 clientes pagantes com 30% a 50% de desconto vitalício no plano anual | Churn < 5%/mês e NPS ≥ 30 |
-| **Fase 2 (decisores, IA)** | Meses 3 a 6 | Lançar People/Buyer Radar com fonte autorizada e AIIX Agent | Aumento do ticket médio e da ativação |
+| **Fase 2 (decisores, IA)** | Meses 3 a 6 | Lançar Radar de Pessoas e Compradores com fonte autorizada e Agente AIIX | Aumento do ticket médio e da ativação |
 | **Lançamento público** | Mês 6 | Landing, conteúdo, parcerias e eventos | CAC payback < 6 meses |
 
 ### 2.10 Métricas de GTM
@@ -118,18 +118,18 @@ Venda baseada no **resultado**: "quantas reuniões a mais sua equipe faz quando 
 ### 3.1 Modelo de receita (SETUP + MENSALIDADE + SERVIÇOS)
 | Fonte | Como cobra | Observação |
 |---|---|---|
-| **Mensalidade** | Planos Starter R$ 97, Professional R$ 297, Business R$ 597, Enterprise a partir de R$ 1.497 (editáveis no painel GDS) | Desconto de 2 meses no plano anual para reduzir churn |
+| **Mensalidade** | Planos Essencial R$ 97, Profissional R$ 297, Empresarial R$ 597, Corporativo a partir de R$ 1.497 (editáveis no painel GDS) | Desconto de 2 meses no plano anual para reduzir churn |
 | **Créditos adicionais** | Pacotes para operações com custo (consultas online, enriquecimento, decisores, geocodificação) | Margem sobre o custo do provedor; não cobra duas vezes a mesma informação |
-| **Setup / onboarding** | R$ 1.500 a R$ 5.000 para Business e Enterprise (importação de carteira, configuração de ICP, treinamento) | Opcional nos planos menores |
+| **Setup / onboarding** | R$ 1.500 a R$ 5.000 para Empresarial e Corporativo (importação de carteira, configuração de ICP, treinamento) | Opcional nos planos menores |
 | **Serviços adicionais** | Consultoria comercial industrial do Grupo GDS, estudos de mercado sob demanda, integração com CRM/ERP | Alta margem e diferencial difícil de copiar |
-| **API Enterprise** | Por volume de chamadas | Fase 5 |
+| **API Corporativa** | Por volume de chamadas | Fase 5 |
 
-**Recomendação de preço:** manter os valores sugeridos no beta, mas **testar o Professional como plano-âncora** (é onde está a busca avançada + exportação). O Starter a R$ 97 serve de porta de entrada; quando houver decisores (Fase 2), essas consultas devem ser cobradas em créditos para proteger a margem.
+**Recomendação de preço:** manter os valores sugeridos no beta, mas **testar o Profissional como plano-âncora** (é onde está a busca avançada + exportação). O Essencial a R$ 97 serve de porta de entrada; quando houver decisores (Fase 2), essas consultas devem ser cobradas em créditos para proteger a margem.
 
 ### 3.2 Unit economics (premissas)
 | Premissa | Valor | Base |
 |---|---|---|
-| Mix de planos | 40% Starter, 40% Professional, 15% Business, 5% Enterprise | Premissa de beta |
+| Mix de planos | 40% Essencial, 40% Profissional, 15% Empresarial, 5% Corporativo | Premissa de beta |
 | **Receita média por conta (ARPA)** | **≈ R$ 322/mês** | 0,4×97 + 0,4×297 + 0,15×597 + 0,05×1.497 |
 | Margem bruta alvo | 80% | Fase 1 usa dado público; cai quando entrarem fontes licenciadas |
 | Churn mensal | 5% | Típico de SaaS para PMEs; validar |
@@ -157,11 +157,11 @@ Clientes necessários = custos fixos mensais ÷ (ARPA × margem bruta).
 Exemplo: com custos fixos de R$ 40 mil/mês, são necessários ≈ 155 clientes (40.000 ÷ 257,6). **Os custos fixos reais precisam ser definidos pelo Grupo GDS** para fechar essa conta.
 
 ### 3.6 Alavancas de receita
-1. **Expansão:** upgrade por usuários (Starter → Professional → Business) e por créditos.
+1. **Expansão:** upgrade por usuários (Essencial → Profissional → Empresarial) e por créditos.
 2. **Anual pré-pago:** melhora caixa e reduz churn.
 3. **Bundle com consultoria:** aumenta ticket e diferencia do concorrente puramente de dados.
 4. **Indicação de parceiros** com comissão recorrente.
-5. **Enterprise/API** para empresas com time comercial grande ou que queiram integrar ao CRM.
+5. **Corporativo/API** para empresas com time comercial grande ou que queiram integrar ao CRM.
 
 ---
 
@@ -173,4 +173,4 @@ Exemplo: com custos fixos de R$ 40 mil/mês, são necessários ≈ 155 clientes 
 5. Levantar preços e planos atuais dos concorrentes para calibrar o posicionamento.
 6. Decisão no fim da semana 6: **avançar para Fase 2**, **reformular** (ex.: foco em representantes comerciais) ou **pausar**.
 
-> **Pergunta central AIIX:** *Se eu fosse o cliente, pagaria?* Pagaria pelo Professional se economizasse ao menos algumas horas por mês da equipe e encontrasse indústrias que eu não conhecia no meu território. A validação existe para confirmar isso com dinheiro, não com opinião.
+> **Pergunta central AIIX:** *Se eu fosse o cliente, pagaria?* Pagaria pelo Profissional se economizasse ao menos algumas horas por mês da equipe e encontrasse indústrias que eu não conhecia no meu território. A validação existe para confirmar isso com dinheiro, não com opinião.
