@@ -25,6 +25,7 @@ class Settings:
     geocoder_api_key: str = field(default_factory=lambda: os.getenv("GEOCODER_API_KEY", ""))
     llm_provider: str = field(default_factory=lambda: os.getenv("LLM_PROVIDER", ""))
     llm_api_key: str = field(default_factory=lambda: os.getenv("LLM_API_KEY", ""))
+    llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "claude-opus-5-5"))
     asaas_api_key: str = field(default_factory=lambda: os.getenv("ASAAS_API_KEY", ""))
     redis_url: str = field(default_factory=lambda: os.getenv("REDIS_URL", ""))
     allow_demo_data: bool = field(default_factory=lambda: _bool("ALLOW_DEMO_DATA", False))

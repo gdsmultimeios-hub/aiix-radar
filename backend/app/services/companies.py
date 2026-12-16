@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from .. import cnpj as cnpjlib
 from .privacy import email_corporativo, razao_social_publica, telefone_comercial
+from . import llm
 
 SITUACOES = {"01": "Nula", "02": "Ativa", "03": "Suspensa", "04": "Inapta", "08": "Baixada"}
 PORTES = {"00": "Não informado", "01": "Microempresa (ME)", "03": "Empresa de Pequeno Porte (EPP)", "05": "Demais"}
@@ -413,7 +414,9 @@ def module_status() -> list[dict]:
         {"aba": "Concorrentes", "status": "pendente", "fase": 3},
         {"aba": "Notícias e movimentações", "status": "pendente", "fase": 4},
         {"aba": "Oportunidades e histórico de relacionamento", "status": "pendente", "fase": 4},
-        {"aba": "Resumo executivo por IA", "status": "pendente", "fase": 2, "nota": "Requer provedor de LLM configurado."},
+        ({"aba": "Resumo executivo por IA", "status": disp, "nota": "Agente AIIX (1 crédito por empresa a cada 30 dias)."}
+         if llm.disponivel() else
+         {"aba": "Resumo executivo por IA", "status": "pendente", "fase": 2, "nota": "Requer provedor de IA configurado."}),
     ]
 
 

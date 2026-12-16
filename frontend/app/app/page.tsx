@@ -58,7 +58,7 @@ export default function Dashboard() {
           <button className="btn bg-cyan px-6 text-navy hover:bg-white"><Bot className="h-4 w-4" />Interpretar</button>
         </form>
         {interp && <div className="mt-4 rounded-2xl bg-white/10 p-4 text-sm">
-          <div className="font-semibold">Entendi:</div>
+          <div className="flex items-center gap-2 font-semibold">Entendi:<span className="chip bg-white/15 text-xs font-normal">{interp.modo === "ia" ? "Agente AIIX (IA)" : "Interpretação por regras"}</span></div>
           <ul className="ml-5 list-disc">{interp.entendi.map((x: string) => <li key={x}>{x}</li>)}</ul>
           {interp.nao_atendido.length > 0 && <><div className="mt-2 font-semibold text-amber-300">Ainda não atendido:</div><ul className="ml-5 list-disc text-amber-100">{interp.nao_atendido.map((x: string) => <li key={x}>{x}</li>)}</ul></>}
           <div className="mt-2 text-xs text-slate-300">{interp.aviso}</div>

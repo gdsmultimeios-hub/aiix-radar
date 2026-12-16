@@ -6,7 +6,7 @@ export type NavItem = { slug: string; label: string; href: string; icon: any; fa
 // Itens com "fase" ainda não estão implementados: levam a uma página que explica o que falta, sem simular a tela.
 export const NAV: NavItem[] = [
   { slug: "dashboard", label: "Painel", href: "/app", icon: LayoutDashboard },
-  { slug: "agent", label: "Agente AIIX", href: "/app/em-breve/agent", icon: Bot, fase: 2, desc: "Agente de IA com ferramentas de consulta à base, geografia e CRM. Depende de provedor de LLM configurado. Hoje o campo de comando do Painel já interpreta pedidos por regras e abre a busca filtrada." },
+  { slug: "agent", label: "Agente AIIX", href: "/app", icon: Bot },
   { slug: "company", label: "Radar de Empresas", href: "/app/empresas", icon: Building2 },
   { slug: "geo", label: "Radar Geográfico", href: "/app/geo", icon: Radar },
   { slug: "financial", label: "Radar Financeiro", href: "/app/empresas?painel=financeiro", icon: Coins },

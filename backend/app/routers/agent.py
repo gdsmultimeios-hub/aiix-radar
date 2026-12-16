@@ -1,16 +1,21 @@
-"""Interpretação de comandos em linguagem natural → filtros estruturados.
+"""Agente AIIX: pedidos em linguagem natural → filtros estruturados, e resumo executivo de empresas.
 
-Fase 1: interpretador DETERMINÍSTICO por regras (sem LLM), transparente sobre o que entendeu e o que não
-consegue atender. Na Fase 2, o Agente AIIX (LLM com chamadas de ferramentas) substitui/complementa este módulo.
+- Com provedor de IA configurado (Fase 2), o pedido é interpretado pela IA e conferido pelo backend.
+- Sem IA (ou se a IA falhar), usa o interpretador DETERMINÍSTICO por regras da Fase 1.
+Em ambos os casos a resposta mostra o que foi entendido e o que não pode ser atendido.
 """
 import re
 import unicodedata
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
+from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
+from .. import cnpj as cnpjlib
 from ..db import tx
 from ..security import Principal, current_principal
+from ..services import credits, llm
+from ..services.companies import detail
 
 router = APIRouter(prefix="/agent", tags=["agent"])
 
@@ -54,9 +59,131 @@ class InterpretIn(BaseModel):
     texto: str = Field(min_length=3, max_length=1000)
 
 
+def _resolver_cidade(c, nome: str, uf: str | None = None):
+    """Converte o nome de uma cidade (ou apelido regional) no município do IBGE."""
+    n = norm(nome)
+    cod = ALIASES_LOCAIS.get(n)
+    if cod is not None:
+        return c.execute("SELECT codigo_ibge, nome, uf FROM ref.municipios WHERE codigo_ibge=%s", (cod,)).fetchone(), True
+    r = c.execute("""SELECT codigo_ibge, nome, uf FROM ref.municipios WHERE ref.f_unaccent(lower(nome)) = %s
+                     AND (%s::text IS NULL OR uf = %s) ORDER BY capital DESC LIMIT 1""", (n, uf, uf)).fetchone()
+    return r, False
+
+
+def _fmt_reais(v: float) -> str:
+    return "R$ " + f"{v:,.0f}".replace(",", ".")
+
+
+def interpretar_com_ia(raw: str, p: Principal) -> dict:
+    with tx(p.org_id, p.user_id) as c:
+        segs = c.execute("SELECT slug, nome FROM ref.segmentos ORDER BY ordem").fetchall()
+    intencao = llm.interpretar(raw, segs)          # pode lançar llm.IAIndisponivel
+    validos = {s["slug"]: s["nome"] for s in segs}
+    filtros: dict = {"situacoes": ["02"]}
+    entendi: list[str] = []
+    pendente: list[str] = [x.strip() for x in intencao.nao_atendido if x and x.strip()][:8]
+
+    segmentos = [s for s in dict.fromkeys(intencao.segmentos) if s in validos]
+    if segmentos:
+        filtros["segmentos"] = segmentos
+        entendi.append("Segmentos: " + ", ".join(validos[s] for s in segmentos))
+
+    if intencao.cidade_origem and intencao.raio_km:
+        raio = max(1.0, min(float(intencao.raio_km), 1000.0))
+        uf = (intencao.uf_cidade_origem or "").upper() or None
+        with tx(p.org_id, p.user_id) as c:
+            r, apelido = _resolver_cidade(c, intencao.cidade_origem, uf if uf in UFS else None)
+        if r:
+            filtros["origem"] = {"codigo_ibge": r["codigo_ibge"]}
+            filtros["raio_km"] = raio
+            filtros["ordenar"] = "distancia"
+            entendi.append(f"Raio de {raio:g} km a partir do centro de {r['nome']}/{r['uf']}"
+                           + (f" (\"{intencao.cidade_origem}\" interpretado como {r['nome']})" if apelido else ""))
+        else:
+            pendente.append(f"Não identifiquei o local de origem \"{intencao.cidade_origem}\". Escolha a origem no Radar Geográfico.")
+
+    if "origem" not in filtros:
+        ufs = [u.upper() for u in dict.fromkeys(intencao.ufs) if u and u.upper() in UFS]
+        if ufs:
+            filtros["ufs"] = ufs
+            entendi.append("Estados: " + ", ".join(ufs))
+
+    fmin = intencao.faturamento_min if intencao.faturamento_min and intencao.faturamento_min > 0 else None
+    fmax = intencao.faturamento_max if intencao.faturamento_max and intencao.faturamento_max > 0 else None
+    if fmin and fmax and fmin > fmax:
+        fmin, fmax = fmax, fmin
+    if fmin:
+        filtros["faturamento_min"] = fmin
+    if fmax:
+        filtros["faturamento_max"] = fmax
+    if fmin or fmax:
+        entendi.append("Faturamento: " + (f"{_fmt_reais(fmin or 0)} a {_fmt_reais(fmax)}" if fmax else f"acima de {_fmt_reais(fmin)}"))
+        entendi.append("Faturamento é comparado por faixa (confirmada ou estimada pelo porte).")
+
+    if intencao.quantidade and intencao.quantidade > 0:
+        filtros["por_pagina"] = min(int(intencao.quantidade), 200)
+        entendi.append(f"Quantidade desejada: {intencao.quantidade} (máximo de 200 por página)")
+    if intencao.somente_matrizes:
+        filtros["matriz"] = True
+        entendi.append("Somente matrizes")
+    if not entendi:
+        pendente.append("Não identifiquei filtros no texto. Tente mencionar segmento, cidade e raio, estado ou faturamento.")
+    return {"modo": "ia", "filtros": filtros, "entendi": entendi, "nao_atendido": pendente,
+            "aviso": "Interpretado pelo Agente AIIX (IA). Confira os filtros antes de executar."}
+
+
 @router.post("/interpret")
 def interpret(body: InterpretIn, p: Principal = Depends(current_principal)):
-    raw = body.texto
+    if llm.disponivel():
+        try:
+            return interpretar_com_ia(body.texto, p)
+        except llm.IAIndisponivel as e:
+            r = interpretar_regras(body.texto, p)
+            r["aviso"] = f"A IA não respondeu ({e}). Usei o interpretador por regras."
+            return r
+    return interpretar_regras(body.texto, p)
+
+
+@router.get("/status")
+def status(p: Principal = Depends(current_principal)):
+    return {"ia_disponivel": llm.disponivel()}
+
+
+@router.post("/resumo/{cnpj}")
+def resumo(cnpj: str, novo: bool = False, p: Principal = Depends(current_principal)):
+    """Resumo executivo da empresa por IA. Cobra 'analise_ia' uma vez a cada 30 dias por CNPJ e guarda o resultado."""
+    if not llm.disponivel():
+        raise HTTPException(503, "O Agente AIIX com IA ainda não está ativado. Configure o provedor de IA (LLM_PROVIDER e LLM_API_KEY).")
+    c14 = cnpjlib.normalize(cnpj)
+    if not cnpjlib.is_valid(c14):
+        raise HTTPException(422, "CNPJ inválido (dígitos verificadores não conferem).")
+    with tx(p.org_id, p.user_id) as c:
+        if not novo:
+            r = c.execute("""SELECT conteudo, modelo, criado_em FROM app.resumos_ia WHERE cnpj=%s
+                             AND criado_em > now() - interval '30 days' ORDER BY criado_em DESC LIMIT 1""", (c14,)).fetchone()
+            if r:
+                return {**r["conteudo"], "modelo": r["modelo"], "gerado_em": r["criado_em"], "do_cache": True, "creditos_cobrados": 0}
+        d = detail(c, c14)
+        if d is None:
+            raise HTTPException(404, "CNPJ não está na base local. Abra a ficha da empresa primeiro para consultá-lo.")
+        if d.get("demonstrativo"):
+            raise HTTPException(400, "Resumo por IA não está disponível para empresas demonstrativas (fictícias).")
+        if credits.balance(c, p.org_id) < credits.price(c, "analise_ia") and not credits.already_charged(c, p.org_id, "analise_ia", c14):
+            raise HTTPException(402, "Créditos insuficientes para o resumo por IA.")
+    try:
+        res = llm.resumir_empresa(d)
+    except llm.IAIndisponivel as e:
+        raise HTTPException(503, f"Não foi possível gerar o resumo agora: {e} Tente novamente em alguns minutos.")
+    conteudo = res.model_dump()
+    with tx(p.org_id, p.user_id) as c:
+        cobrado = credits.charge(c, p.org_id, p.user_id, "analise_ia", referencia=c14)
+        r = c.execute("""INSERT INTO app.resumos_ia (org_id, user_id, cnpj, conteudo, modelo) VALUES (%s,%s,%s,%s,%s)
+                         RETURNING criado_em""", (p.org_id, p.user_id, c14, Jsonb(conteudo),
+                                                 llm.settings.llm_model)).fetchone()
+    return {**conteudo, "modelo": llm.settings.llm_model, "gerado_em": r["criado_em"], "do_cache": False, "creditos_cobrados": cobrado}
+
+
+def interpretar_regras(raw: str, p: Principal) -> dict:
     t = norm(raw)
     filtros: dict = {"situacoes": ["02"]}
     entendi: list[str] = []
@@ -78,11 +205,7 @@ def interpret(body: InterpretIn, p: Principal = Depends(current_principal)):
         if nome:
             cod = ALIASES_LOCAIS.get(nome)
             with tx(p.org_id, p.user_id) as c:
-                if cod is None:
-                    r = c.execute("""SELECT codigo_ibge, nome, uf FROM ref.municipios WHERE ref.f_unaccent(lower(nome)) = %s
-                                     ORDER BY capital DESC LIMIT 1""", (nome,)).fetchone()
-                else:
-                    r = c.execute("SELECT codigo_ibge, nome, uf FROM ref.municipios WHERE codigo_ibge=%s", (cod,)).fetchone()
+                r, _ = _resolver_cidade(c, nome)
             if r:
                 filtros["origem"] = {"codigo_ibge": r["codigo_ibge"]}
                 filtros["raio_km"] = raio
@@ -142,4 +265,4 @@ def interpret(body: InterpretIn, p: Principal = Depends(current_principal)):
     if not entendi:
         pendente.append("Não identifiquei filtros no texto. Tente mencionar segmento, cidade e raio, estado ou faturamento.")
     return {"modo": "regras", "filtros": filtros, "entendi": entendi, "nao_atendido": pendente,
-            "aviso": "Interpretação por regras. O Agente AIIX com IA generativa depende de provedor de LLM configurado (Fase 2)."}
+            "aviso": "Interpretação por regras. Para pedidos livres, ative o Agente AIIX com IA (provedor de IA nas configurações do servidor)."}

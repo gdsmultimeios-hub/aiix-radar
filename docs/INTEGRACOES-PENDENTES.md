@@ -16,7 +16,8 @@ Situação ao fim do incremento 1 (Fase 1). "Pronto" = implementado, com comport
 | Ficha 360° | Dados RF, financeiro, localização, atividades, sócios, matriz/filiais/participações, pesquisa direcionada (Google/LinkedIn), status de cada aba, relatório para impressão/PDF, reportar erro |
 | Consulta de CNPJ em fonte real | Base local RF + BrasilAPI on-line com cache, evidência e cobrança de 1 crédito sem repetição por 30 dias |
 | Listas comerciais e exportação CSV/Excel | Só campos autorizados; demonstrativos bloqueados |
-| Interpretador de comandos (Dashboard) | Por regras, sem LLM; mostra o que entendeu e o que não pode atender |
+| Interpretador de comandos (Painel) | Por regras, sem LLM; mostra o que entendeu e o que não pode atender |
+| **Agente AIIX com IA (Fase 2)** | Com `LLM_PROVIDER=anthropic` e `LLM_API_KEY`: pedidos livres viram filtros (conferidos pelo backend) e a Ficha 360° ganha o resumo executivo (1 crédito por empresa a cada 30 dias, guardado por organização). Sem chave ou se a IA falhar, volta ao interpretador por regras |
 | Créditos | Razão contábil, preços por operação editáveis, saldo, bloqueio por saldo |
 | Painel GDS básico | Visão geral (orgs, status, MRR/ARR contratado, consumo), clientes (status, plano, créditos com justificativa), planos editáveis, preços de créditos, integrações, auditoria, LGPD |
 | ETL Receita Federal | Validação, sha256, versões, deduplicação, upsert, geolocalização por município, auditoria; testado com arquivos no layout oficial |
@@ -26,7 +27,7 @@ Situação ao fim do incremento 1 (Fase 1). "Pronto" = implementado, com comport
 | Recurso | Depende de | Fase |
 |---|---|---|
 | Geolocalização precisa (endereço/CEP) e distância rodoviária | Contrato com geocodificador (ex.: Google Geocoding, HERE, Mapbox, ou Nominatim próprio) → `GEOCODER_PROVIDER`/`GEOCODER_API_KEY` | 2 |
-| Agente AIIX com IA generativa, resumo executivo, Decisores | Provedor de LLM → `LLM_PROVIDER`/`LLM_API_KEY` | 2 |
+| Decisores (recomendação por produto vendido) | Depende do Radar de Pessoas e Compradores | 2 |
 | Radar de Pessoas e Radar de Compradores | API/parceria oficial (LinkedIn Marketing/Sales Navigator, provedores licenciados de contatos B2B). Sem scraping | 2 |
 | Radar Social (site, redes, telefone) | Google Places API e APIs oficiais das redes | 2 |
 | Faturamento confirmado e número de funcionários | Provedor licenciado de dados empresariais e/ou ingestão das demonstrações da CVM | 2 |

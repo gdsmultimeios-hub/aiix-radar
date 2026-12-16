@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { brl, dateBR } from "@/lib/format";
 import { AddToListModal, FatBadge } from "@/components/Results";
+import { ResumoIA } from "@/components/ResumoIA";
 import { Badge, Modal, Notice, Spinner, useToast } from "@/components/ui";
 
 const MapView = dynamic(() => import("@/components/MapView"), { ssr: false });
@@ -66,6 +67,8 @@ export default function Ficha() {
         {erro && <div className="mt-3"><Notice tone="error">{erro}</Notice></div>}
         {d.listas?.length > 0 && <div className="mt-2 text-xs text-slate-500">Nas listas: {d.listas.map((l: any) => <Link key={l.id} href={`/app/listas/${l.id}`} className="mr-2 text-electric underline">{l.nome}</Link>)}</div>}
       </div>
+
+      <ResumoIA cnpj={d.cnpj} demonstrativo={d.demonstrativo} />
 
       <div className="flex gap-1 overflow-x-auto print:hidden" role="tablist">
         {TABS.map((t, i) => <button key={t} role="tab" aria-selected={tab === i} onClick={() => setTab(i)} className={`whitespace-nowrap rounded-xl px-3 py-1.5 text-sm font-semibold ${tab === i ? "bg-electric text-white" : "hover:bg-slate-200 dark:hover:bg-white/10"}`}>{t}</button>)}

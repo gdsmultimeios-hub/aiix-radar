@@ -96,3 +96,17 @@ Os testes criam o banco `aiix_pytest`, aplicam as migrations, rodam o ETL com ar
 - [ ] Monitoramento (logs estruturados, métricas, alertas de erro) e auditoria revisada periodicamente
 - [ ] Revisão jurídica da Política de Privacidade, Termos e avaliação de legítimo interesse (LIA)
 - [ ] Carga mensal do ETL agendada
+
+## Ativar o Agente AIIX (IA, Fase 2)
+
+1. Crie uma conta em https://platform.claude.com, adicione créditos e gere uma chave em **API Keys**.
+2. No arquivo `backend/.env`, preencha:
+   ```
+   LLM_PROVIDER=anthropic
+   LLM_API_KEY=sua-chave
+   LLM_MODEL=claude-opus-5-5
+   ```
+3. Reinicie a API: `docker compose up -d --build api`.
+
+Sem a chave, tudo continua funcionando com o interpretador por regras. A chave fica só no servidor, nunca no navegador.
+Custo estimado: centavos por pedido interpretado; o resumo executivo cobra 1 crédito do cliente por empresa a cada 30 dias.
