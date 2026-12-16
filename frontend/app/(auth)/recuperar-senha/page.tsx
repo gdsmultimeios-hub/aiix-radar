@@ -36,7 +36,7 @@ export default function Recuperar() {
         <div><label className="label" htmlFor="senha">Nova senha</label><input id="senha" type="password" required minLength={10} className="input" value={senha} onChange={(e) => setSenha(e.target.value)} /></div>
         <button className="btn-primary w-full">Redefinir senha</button></form>}
       {etapa === "ok" && <Notice tone="ok">Senha redefinida. Todas as sessões anteriores foram encerradas. <Link className="font-semibold underline" href="/login">Entrar</Link></Notice>}
-      <p className="text-sm"><Link className="text-electric hover:underline" href="/login">Voltar ao login</Link></p>
+      <p className="text-sm"><Link className="text-electric hover:underline" href="/login">Voltar para a tela de entrada</Link></p>
     </div>
   );
 }

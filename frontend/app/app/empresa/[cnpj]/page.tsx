@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { brl, dateBR } from "@/lib/format";
 import { AddToListModal, FatBadge } from "@/components/Results";
+import { ResumoIA } from "@/components/ResumoIA";
 import { Badge, Modal, Notice, Spinner, useToast } from "@/components/ui";
 
 const MapView = dynamic(() => import("@/components/MapView"), { ssr: false });
@@ -31,7 +32,7 @@ export default function Ficha() {
   const toast = useToast();
   const load = async (atualizar = false) => {
     setLoading(true); setErro("");
-    try { setD(await api(`/companies/${encodeURIComponent(cnpj)}${atualizar ? "?atualizar=true" : ""}`)); if (atualizar) toast({ tone: "ok", text: "Dados atualizados na fonte online." }); }
+    try { setD(await api(`/companies/${encodeURIComponent(cnpj)}${atualizar ? "?atualizar=true" : ""}`)); if (atualizar) toast({ tone: "ok", text: "Dados atualizados na fonte on-line." }); }
     catch (e: any) { setErro(e.message); } finally { setLoading(false); }
   };
   useEffect(() => { load(); }, [cnpj]); // eslint-disable-line
@@ -57,15 +58,17 @@ export default function Ficha() {
           </div>
           <div className="flex flex-wrap gap-2 print:hidden">
             <button className="btn-primary" onClick={() => setListModal(true)}><ListPlus className="h-4 w-4" />Salvar em lista</button>
-            <button className="btn-ghost" onClick={() => load(true)} disabled={loading} title="Consulta a fonte online (1 crédito, sem nova cobrança em 30 dias)"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />Enriquecer/atualizar</button>
+            <button className="btn-ghost" onClick={() => load(true)} disabled={loading} title="Consulta a fonte on-line (1 crédito, sem nova cobrança em 30 dias)"><RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />Enriquecer/atualizar</button>
             <button className="btn-ghost" onClick={() => window.print()}><Printer className="h-4 w-4" />Gerar relatório</button>
             <button className="btn-ghost" onClick={() => setCorr(true)}><Flag className="h-4 w-4" />Reportar erro</button>
           </div>
         </div>
-        {d.consulta_online && <div className="mt-3"><Notice tone="info">Dados obtidos agora na fonte online {d.consulta_online.fonte} e gravados em cache ({d.consulta_online.creditos_cobrados} crédito(s) cobrado(s)).</Notice></div>}
+        {d.consulta_online && <div className="mt-3"><Notice tone="info">Dados obtidos agora na fonte on-line {d.consulta_online.fonte} e gravados em cache ({d.consulta_online.creditos_cobrados} crédito(s) cobrado(s)).</Notice></div>}
         {erro && <div className="mt-3"><Notice tone="error">{erro}</Notice></div>}
         {d.listas?.length > 0 && <div className="mt-2 text-xs text-slate-500">Nas listas: {d.listas.map((l: any) => <Link key={l.id} href={`/app/listas/${l.id}`} className="mr-2 text-electric underline">{l.nome}</Link>)}</div>}
       </div>
+
+      <ResumoIA cnpj={d.cnpj} demonstrativo={d.demonstrativo} />
 
       <div className="flex gap-1 overflow-x-auto print:hidden" role="tablist">
         {TABS.map((t, i) => <button key={t} role="tab" aria-selected={tab === i} onClick={() => setTab(i)} className={`whitespace-nowrap rounded-xl px-3 py-1.5 text-sm font-semibold ${tab === i ? "bg-electric text-white" : "hover:bg-slate-200 dark:hover:bg-white/10"}`}>{t}</button>)}
@@ -82,7 +85,7 @@ export default function Ficha() {
           <Field label="Telefone comercial">{d.telefone || "Não divulgado"}</Field>
           <Field label="E-mail corporativo">{d.email || "Não divulgado"}</Field>
           <Field label="Estabelecimentos (mesma raiz)">{d.estabelecimentos_grupo.length}</Field>
-          <div className="md:col-span-3"><Notice tone="info">Resumo executivo por IA, cargos recomendados para abordagem e AIIX Score: Fase 2 (dependem de provedor de LLM e das fontes de decisores). Última atualização dos dados: {dateBR(d.atualizado_em)}.</Notice></div>
+          <div className="md:col-span-3"><Notice tone="info">Resumo executivo por IA, cargos recomendados para abordagem e Pontuação AIIX: Fase 2 (dependem de provedor de LLM e das fontes de decisores). Última atualização dos dados: {dateBR(d.atualizado_em)}.</Notice></div>
         </div>}
         {tab === 1 && <div className="grid gap-5 md:grid-cols-3">
           <Field label="CNPJ">{d.cnpj_formatado}</Field><Field label="Razão social">{d.razao_social}</Field><Field label="Nome fantasia">{d.nome_fantasia}</Field>
@@ -117,13 +120,13 @@ export default function Ficha() {
         {tab === 5 && <div>{d.socios.length ? <table className="w-full text-sm"><thead className="text-xs uppercase text-slate-500"><tr><th className="py-1 text-left">Nome</th><th className="text-left">Qualificação</th><th className="text-left">Tipo</th><th className="text-left">Entrada</th></tr></thead>
           <tbody>{d.socios.map((s: any, i: number) => <tr key={i} className="border-t border-slate-100 dark:border-white/5"><td className="py-1.5">{s.cnpj_socio_pj ? <Link className="text-electric underline" href={`/app/empresas?f=${encodeURIComponent(JSON.stringify({ cnpj_basico: s.cnpj_socio_pj.slice(0, 8), situacoes: [] }))}`}>{s.nome}</Link> : s.nome}</td><td>{s.qualificacao || "—"}</td><td>{s.tipo}</td><td>{dateBR(s.data_entrada)}</td></tr>)}</tbody></table>
           : <p className="text-sm text-slate-500">Nenhum sócio informado na base.</p>}
-          <p className="mt-3 text-xs text-slate-500">Fonte: Receita Federal (Quadro de Sócios e Administradores). CPF não é armazenado nem exibido. Cargos executivos (diretoria, compras) dependem do People/Buyer Radar (Fase 2).</p></div>}
+          <p className="mt-3 text-xs text-slate-500">Fonte: Receita Federal (Quadro de Sócios e Administradores). CPF não é armazenado nem exibido. Cargos executivos (diretoria, compras) dependem do Radar de Pessoas e Compradores (Fase 2).</p></div>}
         {tab === 6 && <div className="space-y-4">
           <table className="w-full text-sm"><thead className="text-xs uppercase text-slate-500"><tr><th className="py-1 text-left">CNPJ</th><th className="text-left">Tipo</th><th className="text-left">Nome fantasia</th><th className="text-left">Local</th><th className="text-left">Situação</th></tr></thead>
             <tbody>{d.estabelecimentos_grupo.map((e: any) => <tr key={e.cnpj} className="border-t border-slate-100 dark:border-white/5"><td className="py-1.5"><Link className="font-mono text-electric" href={`/app/empresa/${e.cnpj}`}>{e.cnpj}</Link></td><td>{e.matriz ? "Matriz" : "Filial"}</td><td>{e.nome_fantasia || "—"}</td><td>{e.municipio}/{e.uf}</td><td>{e.situacao}</td></tr>)}</tbody></table>
           {d.participacoes_pj?.length > 0 && <div><div className="label">Empresas em que esta participa como sócia (relação potencial, não verificada)</div>
             <ul className="text-sm">{d.participacoes_pj.map((p: any) => <li key={p.cnpj_basico}>{p.razao_social} (raiz {p.cnpj_basico})</li>)}</ul></div>}
-          <p className="text-xs text-slate-500">Mesma raiz de CNPJ = mesma empresa (confirmado). Controle societário e grupos econômicos com grafo: Group Radar (Fase 3). Sócios em comum não comprovam grupo econômico.</p></div>}
+          <p className="text-xs text-slate-500">Mesma raiz de CNPJ = mesma empresa (confirmado). Controle societário e grupos econômicos com grafo: Radar de Grupos (Fase 3). Sócios em comum não comprovam grupo econômico.</p></div>}
         {tab === 7 && <div className="space-y-4 text-sm">
           <Notice tone="info">Localização automática de perfis (LinkedIn, Instagram, site) depende de integrações autorizadas (Fase 2). Enquanto isso, use as pesquisas direcionadas abaixo: abrem a busca pública da própria plataforma, sem coleta automatizada.</Notice>
           <div className="flex flex-wrap gap-2">

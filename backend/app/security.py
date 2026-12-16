@@ -86,7 +86,7 @@ def current_principal(authorization: str | None = Header(default=None)) -> Princ
                WHERE s.id = %s AND s.user_id = %s""",
             (data["org"], data["sid"], data["sub"])).fetchone()
     if not row or row["revogado_em"] or row["expira_em"] < datetime.now(timezone.utc):
-        raise HTTPException(401, "Sessão encerrada. Faça login novamente.")
+        raise HTTPException(401, "Sessão encerrada. Entre novamente.")
     if row["bloqueado"]:
         raise HTTPException(403, "Usuário bloqueado.")
     if row["org_status"] in ("blocked", "canceled") and row["platform_role"] != "gds_admin":

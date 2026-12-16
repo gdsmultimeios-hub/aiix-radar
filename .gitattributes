@@ -1,0 +1,13 @@
+# Garante fim de linha LF nos arquivos que rodam dentro dos containers Linux.
+# Sem isso, o Git no Windows converte para CRLF e o banco de dados não inicializa
+# (o db/init.sh falha com "set: Illegal option -" / "$'\r': command not found").
+* text=auto eol=lf
+*.sh text eol=lf
+*.sql text eol=lf
+*.py text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.bundle binary

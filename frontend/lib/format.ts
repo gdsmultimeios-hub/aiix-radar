@@ -21,3 +21,12 @@ export const UFS = ["AC","AL","AM","AP","BA","CE","DF","ES","GO","MA","MG","MS",
 
 export const PORTES: [string, string][] = [["01", "Microempresa (ME)"], ["03", "Pequeno porte (EPP)"], ["05", "Demais"], ["00", "Não informado"]];
 export const SITUACOES: [string, string][] = [["02", "Ativa"], ["03", "Suspensa"], ["04", "Inapta"], ["08", "Baixada"], ["01", "Nula"]];
+
+// Rótulos em português para códigos internos de status (os códigos continuam em inglês no banco).
+const STATUS_PT: Record<string, string> = {
+  trial: "Em demonstração", active: "Ativa", past_due: "Inadimplente", blocked: "Bloqueada", canceled: "Cancelada",
+  running: "Em andamento", success: "Concluída", failed: "Falhou",
+  configuravel: "Configurável", ativo: "Ativo", desativado: "Desativado", pendente: "Pendente",
+};
+export const statusPT = (s?: string | null) => (s ? STATUS_PT[s] || s : "—");
+export const ORG_STATUS: [string, string][] = [["trial", "Em demonstração"], ["active", "Ativa"], ["past_due", "Inadimplente"], ["blocked", "Bloqueada"], ["canceled", "Cancelada"]];

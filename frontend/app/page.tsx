@@ -92,11 +92,11 @@ export default function Landing() {
       <section id="faq" className="bg-cloud py-20 dark:bg-navy-2"><div className="mx-auto max-w-3xl px-4"><h2 className="text-3xl font-extrabold">Perguntas frequentes</h2>
         <div className="card mt-6 divide-y divide-slate-100 dark:divide-white/5">{FAQ.map(([q, a]) => <details key={q} className="p-5"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-2 text-sm text-slate-500">{a}</p></details>)}</div></div></section>
 
-      <section id="contato" className="mx-auto max-w-3xl px-4 py-20"><h2 className="text-3xl font-extrabold">Fale com a equipe comercial</h2><p className="mt-2 text-slate-500">Agende uma demonstração ou peça uma proposta Enterprise.</p><ContactForm /></section>
+      <section id="contato" className="mx-auto max-w-3xl px-4 py-20"><h2 className="text-3xl font-extrabold">Fale com a equipe comercial</h2><p className="mt-2 text-slate-500">Agende uma demonstração ou peça uma proposta para o plano Corporativo.</p><ContactForm /></section>
 
       <footer className="bg-navy py-10 text-sm text-slate-400"><div className="mx-auto flex max-w-7xl flex-wrap items-center gap-6 px-4">
         <Logo dark /><div className="ml-auto flex gap-4"><Link href="/privacidade" className="hover:text-white">Privacidade</Link><Link href="/termos" className="hover:text-white">Termos</Link><Link href="/login" className="hover:text-white">Entrar</Link></div>
-        <div className="w-full text-xs">AIIX RADAR — by Grupo GDS · Inteligência que encontra negócios.</div></div></footer>
+        <div className="w-full text-xs">AIIX RADAR — do Grupo GDS · Inteligência que encontra negócios.</div></div></footer>
     </div>
   );
 }

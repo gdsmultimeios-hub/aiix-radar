@@ -36,7 +36,7 @@ function LoginForm() {
       {erro && <Notice tone="error">{erro}</Notice>}
       <div><label className="label" htmlFor="email">E-mail</label><input id="email" type="email" required autoComplete="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
       <div><label className="label" htmlFor="senha">Senha</label><input id="senha" type="password" required autoComplete="current-password" className="input" value={senha} onChange={(e) => setSenha(e.target.value)} /></div>
-      {mfa && <div><label className="label" htmlFor="codigo">Código do autenticador (MFA)</label><input id="codigo" inputMode="numeric" autoFocus className="input" value={codigo} onChange={(e) => setCodigo(e.target.value)} /></div>}
+      {mfa && <div><label className="label" htmlFor="codigo">Código do aplicativo autenticador</label><input id="codigo" inputMode="numeric" autoFocus className="input" value={codigo} onChange={(e) => setCodigo(e.target.value)} /></div>}
       <button className="btn-primary w-full" disabled={loading}>{loading ? "Entrando…" : "Entrar"}</button>
       <div className="flex justify-between text-sm"><Link className="text-electric hover:underline" href="/recuperar-senha">Esqueci minha senha</Link><Link className="text-electric hover:underline" href="/cadastro">Criar conta</Link></div>
     </form>

@@ -4,8 +4,8 @@ import { Modal } from "./ui";
 
 const STEPS = [
   ["Bem-vindo ao AIIX RADAR", "Sua próxima oportunidade de negócio está no radar. Este tour rápido mostra o que já está disponível."],
-  ["Company Radar", "Busca avançada na base oficial do CNPJ: segmentos industriais por CNAE, situação, porte, capital, localização e faixas de faturamento com indicação de confiabilidade."],
-  ["Geo Radar", "Escolha um ponto de origem (cidade, CNPJ, coordenadas ou clique no mapa) e um raio em km. Veja as empresas, polos e mapa de calor."],
+  ["Radar de Empresas", "Busca avançada na base oficial do CNPJ: segmentos industriais por CNAE, situação, porte, capital, localização e faixas de faturamento com indicação de confiabilidade."],
+  ["Radar Geográfico", "Escolha um ponto de origem (cidade, CNPJ, coordenadas ou clique no mapa) e um raio em km. Veja as empresas, polos e mapa de calor."],
   ["Ficha 360° e Listas", "Abra qualquer empresa para ver dados cadastrais, sócios, matriz e filiais. Salve empresas em listas e exporte para Excel ou CSV."],
   ["Transparência", "Cores indicam a confiabilidade: verde confirmado, azul fonte identificada, amarelo estimado, cinza não localizado. Módulos que dependem de integrações aparecem como 'Fase' no menu."],
 ];

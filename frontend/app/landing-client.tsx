@@ -65,7 +65,7 @@ export function ContactForm() {
       <input className="input" placeholder="Empresa" value={f.empresa} onChange={(e) => setF({ ...f, empresa: e.target.value })} aria-label="Empresa" />
       <input className="input" placeholder="Telefone comercial" value={f.telefone} onChange={(e) => setF({ ...f, telefone: e.target.value })} aria-label="Telefone" />
       <select className="input md:col-span-2" value={f.interesse} onChange={(e) => setF({ ...f, interesse: e.target.value })} aria-label="Interesse">
-        <option value="demonstracao">Agendar demonstração</option><option value="enterprise">Proposta Enterprise</option><option value="contato">Outro assunto</option></select>
+        <option value="demonstracao">Agendar demonstração</option><option value="enterprise">Proposta plano Corporativo</option><option value="contato">Outro assunto</option></select>
       <textarea className="input h-24 md:col-span-2" placeholder="Mensagem (opcional)" value={f.mensagem} onChange={(e) => setF({ ...f, mensagem: e.target.value })} aria-label="Mensagem" />
       <label className="flex items-start gap-2 text-sm md:col-span-2"><input type="checkbox" className="mt-1" checked={f.consentimento} onChange={(e) => setF({ ...f, consentimento: e.target.checked })} />Autorizo o Grupo GDS a entrar em contato sobre o AIIX RADAR. Veja a <Link href="/privacidade" className="text-electric underline">Política de Privacidade</Link>.</label>
       <button className="btn-primary md:col-span-2" disabled={!f.consentimento}>Enviar</button>

@@ -2,11 +2,13 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from .config import settings
 from .db import close_pool, tx
+from .i18n import traduzir_erros_validacao
 from .routers import admin, agent, auth, companies, dashboard, lists, meta
 
 
@@ -17,7 +19,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="AIIX RADAR API", version="0.1.0", lifespan=lifespan,
-              description="Plataforma de Inteligência Comercial B2B — by Grupo GDS",
+              description="Plataforma de Inteligência Comercial B2B — do Grupo GDS",
               docs_url="/docs" if settings.is_dev else None, redoc_url=None)
 
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True,
@@ -32,6 +34,12 @@ async def security_headers(request: Request, call_next):
     resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     resp.headers["Cache-Control"] = "no-store"
     return resp
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_pt(request: Request, exc: RequestValidationError):
+    """Erros de validação (422) em português, no mesmo formato de lista que o FastAPI usa."""
+    return JSONResponse(status_code=422, content={"detail": traduzir_erros_validacao(exc.errors())})
 
 
 @app.exception_handler(Exception)

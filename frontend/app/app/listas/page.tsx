@@ -26,7 +26,7 @@ export default function Listas() {
         <input className="input !w-64" placeholder="Nome da nova lista" value={nome} onChange={(e) => setNome(e.target.value)} onKeyDown={(e) => e.key === "Enter" && nome.trim().length > 1 && criar()} />
         <button className="btn-primary" disabled={nome.trim().length < 2} onClick={criar}><Plus className="h-4 w-4" />Criar lista</button></div>
       {erro && <Notice tone="error">{erro}</Notice>}
-      {!ls ? <Spinner /> : !ls.length ? <div className="card"><Empty title="Nenhuma lista ainda">Crie uma lista aqui ou selecione empresas no Company Radar e no Geo Radar.</Empty></div> :
+      {!ls ? <Spinner /> : !ls.length ? <div className="card"><Empty title="Nenhuma lista ainda">Crie uma lista aqui ou selecione empresas no Radar de Empresas e no Radar Geográfico.</Empty></div> :
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{ls.map((l) => (
           <div key={l.id} className="card flex items-start gap-3 p-4">
             <Link href={`/app/listas/${l.id}`} className="min-w-0 flex-1"><div className="truncate font-bold hover:text-electric">{l.nome}</div>
